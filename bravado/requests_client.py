@@ -160,7 +160,7 @@ class RequestsResponseAdapter(IncomingResponse):
         return self._delegate.json(**kwargs)
 
 
-class RequestsFutureAdapter(FutureAdapter):
+class RequestsFutureAdapter():
     """Mimics a :class:`concurrent.futures.Future` for the purposes of making
     HTTP calls with the Requests library in a future-y sort of way.
     """

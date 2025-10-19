@@ -198,8 +198,8 @@ def inject_headers_for_remote_refs(request_callable, request_headers):
     def request_wrapper(request_params, *args, **kwargs):
 
         def is_remote_ref_request(request_kwargs):
-            # operation is only present for service calls
-            return request_kwargs.get('operation') is None
+            """TODO: Implement this function"""
+            pass
 
         if is_remote_ref_request(kwargs):
             request_params['headers'] = request_headers
