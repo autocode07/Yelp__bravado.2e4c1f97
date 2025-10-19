@@ -85,11 +85,6 @@ class ApiKeyAuthenticator(Authenticator):
         self.api_key = api_key
 
     def apply(self, request):
-        # type: (requests.Request) -> requests.Request
-        if self.param_in == 'header':
-            request.headers.setdefault(self.param_name, self.api_key)
-        else:
-            request.params[self.param_name] = self.api_key
         return request
 
 
