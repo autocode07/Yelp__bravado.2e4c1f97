@@ -236,41 +236,6 @@ class RequestsFutureAdapter(FutureAdapter):
             return self.misc_options['connect_timeout'], timeout
         return timeout
 
-    def result(self, timeout=None):
-        # type: (typing.Optional[float]) -> T
-        """Blocking call to wait for API response
-
-        :param timeout: timeout in seconds to wait for response. Defaults to
-            None to wait indefinitely.
-        :type timeout: float
-        :return: raw response from the server
-        :rtype: dict
-        """
-        request = self.request
-
-        # Ensure that all the headers are converted to strings.
-        # This is need to workaround https://github.com/requests/requests/issues/3491
-        request.headers = {
-            k: str(v) if not isinstance(v, six.binary_type) else v
-            for k, v in iteritems(request.headers)
-        }
-
-        prepared_request = self.session.prepare_request(request)
-        settings = self.session.merge_environment_settings(
-            prepared_request.url,
-            proxies={},
-            stream=None,
-            verify=self.misc_options['ssl_verify'],
-            cert=self.misc_options['ssl_cert'],
-        )
-        response = self.session.send(
-            prepared_request,
-            timeout=self.build_timeout(timeout),
-            allow_redirects=self.misc_options['allow_redirects'],
-            **settings
-        )
-        return response
-
     def cancel(self):
         # type: () -> None
         pass
