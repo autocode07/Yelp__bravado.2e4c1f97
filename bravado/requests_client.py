@@ -126,7 +126,7 @@ class RequestsResponseAdapter(IncomingResponse):
     """
 
     def __init__(self, requests_lib_response):
-        # type: (requests.Response) -> None
+        """TODO: Implement this function"""
         self._delegate = requests_lib_response
 
     @property
