@@ -272,8 +272,12 @@ class RequestsFutureAdapter(FutureAdapter):
         return response
 
     def cancel(self):
-        # type: () -> None
-        pass
+        """Cancel the future if possible.
+    
+        Returns False since this implementation doesn't support cancellation.
+        The HTTP request is only executed when result() is called.
+        """
+        return False
 
 
 class RequestsClient(HttpClient):
